@@ -22,7 +22,6 @@ const storeCountries: Record<string, string> = {
     "Kunuz" : "UK",
     "Osman Books" : "UK",
     "Tahsil Yayinevi" : "TUR",
-    "Anadolu Kitabevi" : "TUR",
     "Safinat Ul-Najat": "UK",
     "Islamic Bookstore": "NA",
     "Jarir Books USA": "NA",

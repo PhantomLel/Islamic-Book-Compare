@@ -103,16 +103,14 @@ describe('runSearch', () => {
         expect(embedQuery).toHaveBeenCalledWith('Ṣaḥīḥ al-Bukhārī\nImam Bukhari');
     });
 
-    it('shows one card per book with the other stores as offers', async () => {
+    it('shows one card per listing instead of grouping stores', async () => {
         const a = book('Sahih Bukhari', 'Store A', 30, { author: 'Imam Bukhari' });
         const b = book('Sahih Bukhari', 'Store B', 12, { author: 'Imam Bukhari' });
         const { db } = fakeDb({ primary: async () => facet([a, b]) });
         const r = await runSearch(db, params('search=sahih%20bukhari'));
-        expect(r.total).toBe(1);
-        expect(r.results[0]).toMatchObject({ source: 'Store B', price: 12 });
-        expect(r.results[0].offers).toEqual([
-            { source: 'Store A', price: 30, url: a.url, instock: true }
-        ]);
+        expect(r.total).toBe(2);
+        expect(r.results.map((item) => item.source).sort()).toEqual(['Store A', 'Store B']);
+        for (const item of r.results) expect(item.offers).toBeUndefined();
     });
 
     it('paginates groups and clamps a page past the end to the last page', async () => {

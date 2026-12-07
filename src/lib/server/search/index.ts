@@ -1,6 +1,7 @@
 import type { Db } from 'mongodb';
 import type { Book } from '../../index';
-import { groupListings } from './group';
+// Also-at grouping is off: each store listing is its own card.
+// import { groupListings } from './group';
 import type { GroupedBook } from './group';
 import { KEYWORD_LIMIT, buildKeywordFilters, prepareQuery, runKeyword } from './keyword';
 import type { KeywordResult } from './keyword';
@@ -11,7 +12,7 @@ import { runVector, vectorQueryText } from './vector';
 
 export type SearchResult = {
     results: Book[];
-    total: number; // number of groups (one per book)
+    total: number; // number of listings (one card each)
     totalCapped: boolean; // keyword primary count > KEYWORD_LIMIT
     page: number; // effective page after clamping
     start: number; // 0 when total is 0
@@ -31,8 +32,8 @@ const debugEnabled = () => process.env.SEARCH_DEBUG === 'true';
 
 /**
  * Keyword and vector searches run in parallel and are merged in tiers
- * (see `rank.ts`), then listings of the same book are grouped (`group.ts`),
- * then the requested page is sliced out.
+ * (see `rank.ts`), then the requested page is sliced out.
+ * Same-book grouping (`group.ts`) is commented out above.
  */
 export async function runSearch(db: Db, p: SearchParams): Promise<SearchResult> {
     const q = prepareQuery(p.search, p.author);
@@ -113,7 +114,8 @@ export async function runSearch(db: Db, p: SearchParams): Promise<SearchResult> 
         },
         p.sort
     );
-    const grouped = groupListings(ranked, p.sort);
+    // const grouped = groupListings(ranked, p.sort);
+    const grouped = ranked;
 
     const total = grouped.length;
     const page = Math.min(p.page, Math.max(1, Math.ceil(total / p.show)));
@@ -124,7 +126,7 @@ export async function runSearch(db: Db, p: SearchParams): Promise<SearchResult> 
         console.log(
             `[search] keyword ${keywordMs}ms, vector ${vectorMs}ms, total ${Date.now() - startedAt}ms ` +
                 `(keyword ${keyword.primary.length}/${keyword.titleOnly.length}/${keyword.description.length}, ` +
-                `vector ${vector.length}, groups ${total})`
+                `vector ${vector.length}, listings ${total})`
         );
     }
 

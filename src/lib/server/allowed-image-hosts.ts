@@ -15,7 +15,6 @@ const ALLOWED_IMAGE_HOST_SUFFIXES = [
 	'salla.com',
 	'salla.sa',
 	'ismaeelbooks.co.uk',
-	'anadolukitapevi.com',
 	'zakariyyabooks.com',
 	'qurtubabooks.com',
 	'tahsilyayinevi.com',

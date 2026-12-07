@@ -1,5 +1,6 @@
 <script lang="ts">
-    import type { Book, Offer } from "$lib";
+    import type { Book } from "$lib";
+    // import type { Offer } from "$lib";
     import { storeCountryLabel } from "$lib/store-countries";
     import TextPlaceholder from "flowbite-svelte/TextPlaceholder.svelte";
     import Button from "flowbite-svelte/Button.svelte";
@@ -48,27 +49,27 @@
         collection.books.some((b) => b.url === book.url),
     );
 
-    // Other stores selling the same book (the card itself shows the cheapest).
-    const VISIBLE_OFFERS = 3;
-    let showAllOffers = false;
-    let offersForUrl = "";
-
-    $: offers = book.offers ?? [];
-    $: visibleOffers = showAllOffers ? offers : offers.slice(0, VISIBLE_OFFERS);
-    $: hiddenOfferCount = offers.length - visibleOffers.length;
-    // Cards are reused across pages, so collapse the list when the book changes.
-    $: if (book.url !== offersForUrl) {
-        offersForUrl = book.url;
-        showAllOffers = false;
-    }
-
-    // Declared reactively so offer prices re-render when the currency changes.
-    $: formatPrice = (price: number | null | undefined) =>
-        `${currency.value !== "USD" ? "~" : ""}${currency.symbol}${
-            price == null
-                ? "N/A"
-                : (parseFloat(price.toString()) * currency.rate).toFixed(2)
-        }`;
+    // Also at is off. Each listing is its own card (see search/group.ts).
+    // const VISIBLE_OFFERS = 3;
+    // let showAllOffers = false;
+    // let offersForUrl = "";
+    //
+    // $: offers = book.offers ?? [];
+    // $: visibleOffers = showAllOffers ? offers : offers.slice(0, VISIBLE_OFFERS);
+    // $: hiddenOfferCount = offers.length - visibleOffers.length;
+    // // Cards are reused across pages, so collapse the list when the book changes.
+    // $: if (book.url !== offersForUrl) {
+    //     offersForUrl = book.url;
+    //     showAllOffers = false;
+    // }
+    //
+    // // Declared reactively so offer prices re-render when the currency changes.
+    // $: formatPrice = (price: number | null | undefined) =>
+    //     `${currency.value !== "USD" ? "~" : ""}${currency.symbol}${
+    //         price == null
+    //             ? "N/A"
+    //             : (parseFloat(price.toString()) * currency.rate).toFixed(2)
+    //     }`;
 
     type ClickInfo = {
         title: string;
@@ -117,15 +118,15 @@
 
     // The anchor opens the offer itself; we only record the click. The parent
     // card's click/keydown handlers are stopped in the template.
-    const handleOfferClick = (offer: Offer) => {
-        trackClick({
-            title: book.title,
-            author: book.author,
-            url: offer.url,
-            price: offer.price,
-            source: offer.source,
-        });
-    };
+    // const handleOfferClick = (offer: Offer) => {
+    //     trackClick({
+    //         title: book.title,
+    //         author: book.author,
+    //         url: offer.url,
+    //         price: offer.price,
+    //         source: offer.source,
+    //     });
+    // };
 
 
 </script>
@@ -187,6 +188,7 @@
                     ? "N/A"
                     : (parseFloat(book.price.toString()) * currency.rate).toFixed(2)}
             </p>
+            <!-- Also at disabled: each listing is its own card.
             {#if offers.length > 0}
                 <div class="mt-2 text-xs text-slate-400">
                     <p class="font-semibold text-slate-300">Also at:</p>
@@ -218,6 +220,7 @@
                     {/if}
                 </div>
             {/if}
+            -->
             <p class="mt-4">
                 {#if book.instock}
                     <span class=" text-sm text-green-500 font-semibold"
