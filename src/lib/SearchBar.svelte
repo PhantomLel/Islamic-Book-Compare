@@ -373,6 +373,12 @@
                         { value: "UK", name: "United Kingdom" },
                         { value: "NA", name: "North America" },
                         { value: "TUR", name: "Turkey" },
+                        { value: "KSA", name: "Saudi Arabia" },
+                        { value: "UAE", name: "UAE" },
+                        { value: "EGY", name: "Egypt" },
+                        { value: "IND", name: "India" },
+                        { value: "PAK", name: "Pakistan" },
+                        { value: "AUS", name: "Australia" },
                     ]}
                 />
             </div>

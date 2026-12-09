@@ -31,9 +31,33 @@ const storeCountries: Record<string, string> = {
     "Imam Ghazali Publishing": "NA",
     "Mawlana Books": "NA",
     "As-Subki Books": "UK",
+    "Usmani Book Centre": "UK",
+    "Barakat Bookshop": "UK",
+    "Dar Taymiyyah": "UK",
+    "Arabic Books London": "UK",
+    "Dar al-Taqwa": "UK",
+    "Revert Muslimah Store": "UK",
+    "Darul Kutub": "UK",
+    "Furqaan Bookstore": "NA",
+    "Dar Ammar": "NA",
+    "Habib Islamic Bookstore": "NA",
+    "Quran wa Hadith": "IND",
+    "Idara Isha'at-e-Diniyat": "IND",
+    "Tadabbur Books": "PAK",
+    "Muhib al-Kutub": "EGY",
+    "Maktabat al-Rushd": "KSA",
+    "Suotuor": "KSA",
+    "Al-Rawy Bookstore": "KSA",
+    "Bookshelvess": "KSA",
+    "Al-Kutubiyeen": "KSA",
+    "Dar al-Minhaj": "KSA",
+    "Dar al-Hadarah": "KSA",
+    "Book Fanar": "UAE",
+    "Deen Square": "UAE",
+    "Al-Ihsan Shop": "AUS",
 }
 
-/** Region code for a store name (`UK`, `NA`, `TUR`), or undefined when unmapped. */
+/** Region code for a store name (`UK`, `NA`, `TUR`, `KSA`, ...), or undefined when unmapped. */
 export function storeCountryLabel(source: string | undefined): string | undefined {
     if (!source) return undefined;
     return storeCountries[source];
