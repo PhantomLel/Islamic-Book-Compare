@@ -5,6 +5,12 @@
         UK: "United Kingdom",
         NA: "North America",
         TUR: "Türkiye",
+        KSA: "Saudi Arabia",
+        UAE: "UAE",
+        EGY: "Egypt",
+        IND: "India",
+        PAK: "Pakistan",
+        AUS: "Australia",
     };
 
     type Store = { name: string; label: string };
