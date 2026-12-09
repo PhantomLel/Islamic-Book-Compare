@@ -35,6 +35,19 @@ const ALLOWED_IMAGE_HOST_SUFFIXES = [
 	'maktabahalhidayah.com',
 	'safinatulnajat.com',
 	'assubkibooks.co.uk',
+	'usmanibookcentre.com',
+	'barakatbookshop.com',
+	'dartaymiyyah.co.uk',
+	'arabicbookslondon.com',
+	'quranwahadith.com',
+	'idara.com',
+	'muhibalkutub.com',
+	// Store-platform CDNs: exact hosts only, not every tenant's domain.
+	'cdn.files.salla.network', // Salla stores
+	'img.zid.store', // Zid stores (Kastntinya, Rushd)
+	'cdn11.bigcommerce.com', // Darul Hikmah
+	'static.wixstatic.com', // Irfan Books
+	's.turbifycdn.com', // Islamic Bookstore
 ];
 
 function isBlockedHost(hostname: string): boolean {
